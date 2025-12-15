@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMIN DRIVING SCHOOL | Professional Driving Lessons in Lucan, Dublin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --primary-blue: #1976d2;
+            --dark-blue: #0d47a1;
+            --light-blue: #e3f2fd;
+            --dark-gray: #333;
+            --medium-gray: #666;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2.5rem;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-red);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--dark-blue);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background-color: var(--white);
+        }
+
+        .section-gray {
+            background-color: var(--light-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #b71c1c;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark-blue);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-red);
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-red);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white);
+            min-width: 220px;
+            box-shadow: var(--shadow);
+            border-radius: 4px;
+            z-index: 1;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--light-gray);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(25, 118, 210, 0.85), rgba(13, 71, 161, 0.9)), url('https://slategrey-stinkbug-965261.hostingersite.com/amindrivingschool/artic.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .location {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .location i {
+            margin-right: 10px;
+            color: var(--primary-red);
+        }
+
+        /* Credibility Section */
+        .credibility-bar {
+            background-color: var(--white);
+            padding: 40px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .credibility-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .credibility-item {
+            text-align: center;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .credibility-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .credibility-item i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .credibility-item h4 {
+            font-size: 1.2rem;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Services Section */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        /* Why Choose Us */
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .why-item {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .why-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .why-item i {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        /* How It Works */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-blue);
+            z-index: -1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        /* Vehicles Section */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .vehicle-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .vehicle-item:hover {
+            transform: scale(1.03);
+        }
+
+        .vehicle-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Testimonials */
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin: 20px;
+            position: relative;
+        }
+
+        .testimonial:before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--light-gray);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            width: auto;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .step:not(:last-child):after {
+                display: none;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .dropdown-content {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background-color: transparent;
+                padding-left: 20px;
+                display: none;
+            }
+            
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .service-card, .why-item {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://slategrey-stinkbug-965261.hostingersite.com/amindrivingschool/logo.png" alt="AMIN DRIVING SCHOOL Logo">
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li class="dropdown" id="lessonsDropdown">
+                    <a href="#services">Driving Lessons <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#services">Car Lessons</a>
+                        <a href="#services">Rigid Truck Lessons</a>
+                        <a href="#services">Artic Truck Lessons</a>
+                        <a href="#services">Minibus Lessons</a>
+                        <a href="#services">Coach & Bus Lessons</a>
+                        <a href="#services">Trailer & Caravan Lessons</a>
+                        <a href="#services">Light Truck Lessons</a>
+                    </div>
+                </li>
+                <li><a href="#why-choose">Why Choose Us</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>AMIN DRIVING SCHOOL</h1>
+            <p>Professional, safe, and RSA-compliant driving lessons for cars, trucks, buses, and trailers in Lucan, Dublin, Ireland</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">Book a Lesson</a>
+                <a href="tel:+353123456789" class="btn btn-outline">Call Now</a>
+            </div>
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Lucan • Dublin • Ireland</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credibility Bar -->
+    <section class="credibility-bar">
+        <div class="container">
+            <div class="credibility-items">
+                <div class="credibility-item">
+                    <i class="fas fa-certificate"></i>
+                    <h4>RSA-Compliant Training</h4>
+                    <p>Fully approved by the Road Safety Authority</p>
+                </div>
+                <div class="credibility-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <h4>Fully Qualified Instructors</h4>
+                    <p>ADI certified professional instructors</p>
+                </div>
+                <div class="credibility-item">
+                    <i class="fas fa-car"></i>
+                    <h4>Modern Vehicles</h4>
+                    <p>Well-maintained dual-control vehicles</p>
+                </div>
+                <div class="credibility-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>High Pass Rate</h4>
+                    <p>Excellent test success rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-light" id="about">
+        <div class="container">
+            <h2>About AMIN DRIVING SCHOOL</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>AMIN DRIVING SCHOOL is a professional driving school based in Lucan, Dublin, committed to providing high-quality driving instruction for all vehicle types. With years of experience, we focus on safety, professionalism, and personalized training for every learner.</p>
+                    <p>Our mission is to equip our students with the skills, knowledge, and confidence needed to become safe and competent drivers on Irish roads. We take pride in our tailored approach to instruction, adapting to each learner's unique needs and pace.</p>
+                    <p><strong>Proudly serving Lucan and the greater Dublin area.</strong></p>
+                    <a href="#contact" class="btn btn-secondary">Contact Us Today</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://slategrey-stinkbug-965261.hostingersite.com/amindrivingschool/girl.png" alt="Female driving instructor">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-gray" id="services">
+        <div class="container">
+            <h2>Driving Lessons & Services</h2>
+            <div class="services-container">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Car Lessons</h3>
+                        <p>Beginner to advanced car driving lessons for Category B license. Perfect for new drivers or those looking to refresh their skills.</p>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">Book Now</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-moving"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Rigid Truck Lessons</h3>
+                        <p>Professional training for Category C license (rigid trucks). Comprehensive instruction for commercial driving careers.</p>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">Book Now</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-trailer"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Artic Truck Lessons</h3>
+                        <p>Specialized training for Category CE license (articulated trucks). Master the skills needed for long-haul transport.</p>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">Book Now</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Coach & Bus Lessons</h3>
+                        <p>Training for Category D license (buses and coaches). Ideal for those pursuing careers in passenger transport.</p>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">Book Now</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shuttle-van"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Minibus Lessons</h3>
+                        <p>Instruction for Category D1 license (minibuses). Suitable for community transport, schools, and small groups.</p>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">Book Now</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-caravan"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Trailer & Caravan</h3>
+                        <p>Training for Category BE license (car & trailer combinations). Essential for safe towing of caravans, trailers, and horse boxes.</p>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">Book Now</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-pickup"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Light Truck Lessons</h3>
+                        <p>Training for Category C1 license (light trucks). Perfect for delivery drivers and commercial operators.</p>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section-light" id="why-choose">
+        <div class="container">
+            <h2>Why Choose AMIN DRIVING SCHOOL</h2>
+            <div class="why-choose-grid">
+                <div class="why-item">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Experienced Instructors</h3>
+                    <p>Our ADI-certified instructors have years of experience and are known for their patience and professionalism.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>One-to-One Lessons</h3>
+                    <p>Personalized instruction tailored to your learning style, pace, and specific needs.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-route"></i>
+                    <h3>Test-Focused Preparation</h3>
+                    <p>We focus on the skills and routes needed to pass your driving test with confidence.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Local Route Knowledge</h3>
+                    <p>Extensive knowledge of Lucan and Dublin test routes for optimal preparation.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Flexible Scheduling</h3>
+                    <p>Lessons available weekdays, evenings, and weekends to fit your busy schedule.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-euro-sign"></i>
+                    <h3>Competitive Pricing</h3>
+                    <p>High-quality instruction at competitive rates with package discounts available.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section-gray">
+        <div class="container">
+            <h2>How It Works - Simple 3 Steps</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Lesson Type</h3>
+                    <p>Select from our comprehensive range of driving lessons based on your needs and license category.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Book Your Lesson</h3>
+                    <p>Contact us to schedule your lesson at a time that suits you - we offer flexible scheduling.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Learn Safely & Pass Your Test</h3>
+                    <p>Receive professional instruction in our modern vehicles and gain the confidence to pass your test.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicles & Training Standards -->
+    <section class="section-light">
+        <div class="container">
+            <h2>Vehicles & Training Standards</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">We maintain a modern fleet of well-maintained, dual-control vehicles that are fully insured and RSA-compliant. Our training methods follow the latest RSA standards to ensure you receive the highest quality instruction.</p>
+            
+            <div class="vehicles-grid">
+                <div class="vehicle-item">
+                    <img src="https://slategrey-stinkbug-965261.hostingersite.com/amindrivingschool/artic.png" alt="Articulated Truck">
+                </div>
+                <div class="vehicle-item">
+                    <img src="https://slategrey-stinkbug-965261.hostingersite.com/amindrivingschool/bus.png" alt="Driving School Bus">
+                </div>
+                <div class="vehicle-item">
+                    <img src="https://slategrey-stinkbug-965261.hostingersite.com/amindrivingschool/camioncino.png" alt="Driving School Truck">
+                </div>
+                <div class="vehicle-item">
+                    <img src="https://slategrey-stinkbug-965261.hostingersite.com/amindrivingschool/suvandtrailer.png" alt="SUV with Trailer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-gray" id="testimonials">
+        <div class="container">
+            <h2>Student Feedback</h2>
+            <div class="testimonials-container">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "I passed my truck driving test on the first attempt thanks to AMIN DRIVING SCHOOL. The instructor was patient and professional, and the training was comprehensive. Highly recommend!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student">
+                        </div>
+                        <div>
+                            <h4>John O'Connor</h4>
+                            <p>Rigid Truck License</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "As a nervous beginner, I was anxious about learning to drive. My instructor at AMIN was incredibly patient and built my confidence step by step. I passed my test with flying colors!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Student">
+                        </div>
+                        <div>
+                            <h4>Sarah Murphy</h4>
+                            <p>Car License</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "Professional, punctual, and excellent training. I needed my bus license for work and AMIN DRIVING SCHOOL provided top-notch instruction. Their knowledge of Dublin routes was invaluable."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Student">
+                        </div>
+                        <div>
+                            <h4>Michael Walsh</h4>
+                            <p>Bus License</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Area -->
+    <section class="section-light">
+        <div class="container">
+            <h2>Service Area</h2>
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 40px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>Proudly Serving Lucan & Dublin</h3>
+                    <p style="margin-bottom: 20px;">We are based in Lucan and provide driving lessons throughout Dublin and surrounding areas.</p>
+                    <ul style="list-style-type: none; column-count: 2;">
+                        <li style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> Lucan</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> Clondalkin</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> Blanchardstown</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> Tallaght</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> City Centre</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> Swords</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> Dunboyne</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> Maynooth</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="background-color: var(--light-blue); padding: 30px; border-radius: 8px; height: 100%;">
+                        <h3 style="color: var(--primary-blue);">Payment Options</h3>
+                        <p style="margin-bottom: 20px;">We offer flexible payment options to make your driving lessons affordable:</p>
+                        <ul style="list-style-type: none;">
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--primary-red); margin-right: 10px;"></i> Pay for individual lessons</li>
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--primary-red); margin-right: 10px;"></i> Block booking discounts</li>
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--primary-red); margin-right: 10px;"></i> Online payment available</li>
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--primary-red); margin-right: 10px;"></i> Cash and card accepted</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 20px;">Pay Online Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-gray" id="contact">
+        <div class="container">
+            <h2>Request a Free Callback</h2>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="callbackForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lessonType">Lesson Type</label>
+                            <select id="lessonType" class="form-control">
+                                <option value="">Select a lesson type</option>
+                                <option value="car">Car Lessons</option>
+                                <option value="rigid">Rigid Truck Lessons</option>
+                                <option value="artic">Artic Truck Lessons</option>
+                                <option value="minibus">Minibus Lessons</option>
+                                <option value="bus">Coach & Bus Lessons</option>
+                                <option value="trailer">Trailer & Caravan Lessons</option>
+                                <option value="light">Light Truck Lessons</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" rows="4" placeholder="Tell us about your driving experience and any specific requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Request Free Callback</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p style="margin-bottom: 30px;">Get in touch with AMIN DRIVING SCHOOL to book your lesson or ask any questions.</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p><a href="tel:+353123456789" style="color: var(--dark-gray); text-decoration: none;">+353 1 234 5678</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@amindrivingschool.ie" style="color: var(--dark-gray); text-decoration: none;">info@amindrivingschool.ie</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Lucan, Dublin, Ireland</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 8:00 AM - 8:00 PM</p>
+                            <p>Saturday - Sunday: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <img src="https://slategrey-stinkbug-965261.hostingersite.com/amindrivingschool/logo.png" alt="AMIN DRIVING SCHOOL Logo">
+                    <p>Professional driving lessons in Lucan, Dublin. RSA-compliant training for cars, trucks, buses, and trailers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Driving Lessons</a></li>
+                        <li><a href="#why-choose">Why Choose Us</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Lucan, Dublin, Ireland</p>
+                    <p><i class="fas fa-phone-alt" style="margin-right: 10px;"></i> +353 1 234 5678</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@amindrivingschool.ie</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 AMIN DRIVING SCHOOL. All rights reserved. | <a href="#" style="color: #aaa; text-decoration: underline;">Privacy Policy</a> | <a href="#" style="color: #aaa; text-decoration: underline;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const lessonsDropdown = document.getElementById('lessonsDropdown');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Toggle dropdown on mobile
+        if (lessonsDropdown) {
+            lessonsDropdown.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    lessonsDropdown.classList.toggle('active');
+                }
+            });
+        }
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Form submission
+        const callbackForm = document.getElementById('callbackForm');
+        if (callbackForm) {
+            callbackForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you! Your callback request has been submitted. We will contact you shortly.');
+                callbackForm.reset();
+            });
+        }
+        
+        // Service cards animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
